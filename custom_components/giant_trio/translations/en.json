@@ -1,0 +1,52 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "description": "Set up {name}? Close the Giant Home app first; the lamp accepts one BLE connection at a time."
+      },
+      "user": {
+        "data": {
+          "address": "Lamp"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Already configured",
+      "no_devices_found": "No Trio lamp seen by a connectable Bluetooth adapter or proxy",
+      "not_supported": "Not a Trio lamp"
+    }
+  },
+  "services": {
+    "set_custom_effect": {
+      "name": "Set custom effect",
+      "description": "Side light: 1-4 segment colours (padded to 4) with optional gradient blend. Upper light: first colour or a built-in effect. Optional speed/brightness.",
+      "fields": {
+        "colors": {
+          "name": "Colours",
+          "description": "List of up to 4 [R,G,B]."
+        },
+        "gradient": {
+          "name": "Gradient",
+          "description": "Blend between side segments."
+        },
+        "effect": {
+          "name": "Effect",
+          "description": "Built-in effect name to start first."
+        },
+        "speed": {
+          "name": "Speed",
+          "description": "Effect speed 0-100."
+        },
+        "brightness_pct": {
+          "name": "Brightness",
+          "description": "Zone brightness 1-100."
+        },
+        "segment_brightness": {
+          "name": "Segment brightness",
+          "description": "Up to 4 values 1-100 for side segments."
+        }
+      }
+    }
+  }
+}

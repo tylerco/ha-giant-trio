@@ -1,0 +1,22 @@
+{
+  "domain": "giant_trio",
+  "name": "Giant Home Trio Lamp",
+  "bluetooth": [
+    {
+      "local_name": "HYD0*",
+      "connectable": true
+    }
+  ],
+  "codeowners": [
+    "@tylerco"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/tylerco/ha-giant-trio",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/tylerco/ha-giant-trio/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}

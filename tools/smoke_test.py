@@ -13,7 +13,7 @@ class FakeLamp:
     def register_callback(s, cb): return lambda: None
     def fire(s): pass
 
-class E: title = "HYD00-02TRIO xx"
+class E: title = "HYD00-02TRIO"
 
 async def main():
     for z in light.ZONES: valid_supported_color_modes(z[3])

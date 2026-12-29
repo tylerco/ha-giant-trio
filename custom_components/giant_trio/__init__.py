@@ -17,7 +17,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     address = entry.data[CONF_ADDRESS]
     ble_device = bluetooth.async_ble_device_from_address(hass, address.upper(), connectable=True)
     if not ble_device:
-        raise ConfigEntryNotReady(f"Trio lamp {address} not seen by any connectable adapter/proxy")
+        raise ConfigEntryNotReady("Trio lamp not seen by any connectable adapter/proxy")
     lamp = TrioLamp(ble_device)
 
     def _seen(service_info, _change):

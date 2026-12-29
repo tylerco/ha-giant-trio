@@ -66,12 +66,15 @@ class TrioLamp:
         else:
             client = BleakClient(self._ble_device)
             await client.connect()
-        char = client.services.get_characteristic(p.WRITE_UUID)
-        if char is None:
-            await client.disconnect()
-            raise RuntimeError("FFF3 write characteristic not found - not a Trio lamp?")
-        self._write_response = "write" in char.properties
-        await client.start_notify(p.NOTIFY_UUID, self._notify)
+        try:
+            char = client.services.get_characteristic(p.WRITE_UUID)
+            if char is None:
+                raise RuntimeError("FFF3 write characteristic not found - not a Trio lamp?")
+            self._write_response = "write" in char.properties
+            await client.start_notify(p.NOTIFY_UUID, self._notify)
+        except BaseException:
+            await client.disconnect()  # the lamp has one connection slot; never leak it
+            raise
         self._client = client
         await asyncio.sleep(0.2)
         await self._write(p.time_sync())  # app does this on every connect
@@ -91,12 +94,15 @@ class TrioLamp:
 
     async def send(self, *frames: bytes) -> None:
         async with self._lock:
-            await self._ensure_connected()
-            for f in frames:
-                _LOGGER.debug("%s TX %s", self.address, f.hex(" "))
-                await self._write(f)
-                await asyncio.sleep(0.05)
-            self._reset_disconnect_timer()
+            try:
+                await self._ensure_connected()
+                for f in frames:
+                    _LOGGER.debug("TX %s", f.hex(" "))
+                    await self._write(f)
+                    await asyncio.sleep(0.05)
+            finally:  # also after a failed write, or the link would stay up indefinitely
+                if self._client:
+                    self._reset_disconnect_timer()
 
     async def update(self) -> None:
         await self.send(p.state_query())

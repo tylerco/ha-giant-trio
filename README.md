@@ -1,6 +1,6 @@
 # Giant Trio Lamp for Home Assistant
 
-> **Beta.** This integration has not been tested on real hardware yet. It may fail to connect or send the wrong commands. Use it at your own risk.
+> **Beta.** Core control has been tested against a real `HYD00-02TRIO` over BLE: connect, power, brightness, RGB/white, and built-in effects on all three zones. Effect speeds, ripple motor, per-segment custom colours, and music modes are implemented from the app's code but not yet exercised on hardware.
 
 Independent project for interoperability with a Trio lamp the author owns. Not affiliated with or endorsed by the vendor (Shenzhen Giant Lighting, Haoyida, or the Giant Home app).
 

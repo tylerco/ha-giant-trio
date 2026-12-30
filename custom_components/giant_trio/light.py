@@ -51,8 +51,8 @@ def device_info(lamp: TrioLamp, entry: ConfigEntry) -> DeviceInfo:
         connections={(CONNECTION_BLUETOOTH, lamp.address)},
         identifiers={(DOMAIN, lamp.address)},
         name=entry.title,
-        manufacturer="Shenzhen Giant Lighting (Haoyida)",
-        model="Trio lamp (RGBW) HYD00-02TRIO",
+        manufacturer="Arsoma",
+        model="Trio floor lamp (HYD002-TRIO)",
     )
 
 
